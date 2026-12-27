@@ -15,7 +15,7 @@ def generate_command(digit: int, position: int) -> str:
 
 def parse_filename_number(filename: str) -> int:
     """解析文件名中的数字"""
-    match = re.search(r"Matrix_(\d+)\.txt", filename)
+    match = re.fullmatch(r"Matrix_(\d+)\.txt", filename)
     return int(match.group(1)) if match else -1
 
 def process_frame(input_path: Path, output_file):
@@ -50,9 +50,9 @@ def process_frame(input_path: Path, output_file):
 
 def main():
     """主处理流程"""
-    # 新筛选条件：MOD5=1
     all_files = [
         f for f in Path('.').glob('Matrix_*.txt')
+        if f.is_file() and parse_filename_number(f.name) >= 0
     ]
     
     # 按文件名数字排序
@@ -66,7 +66,7 @@ def main():
         out.write("// Auto-generated display code\n")
         out.write(f"// Total frames: {len(files)}\n")
         out.write("// Config:\n")
-        out.write("// - MOD5=1 filter\n")  # 更新筛选说明
+        out.write("// - All numbered matrix files\n")  # 更新筛选说明
         out.write("// - 50ms frame delay\n\n")
         
         # 处理每个文件

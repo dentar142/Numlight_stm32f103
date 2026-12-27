@@ -7,7 +7,7 @@ output_folder = "converted"
 os.makedirs(output_folder, exist_ok=True)
 
 for filename in os.listdir(input_folder):
-    if not re.match(r"Image\d+_matrix\.txt", filename):
+    if not re.fullmatch(r"Image\d+_matrix\.txt", filename) or not os.path.isfile(os.path.join(input_folder, filename)):
         continue
     
     # 提取文件编号
